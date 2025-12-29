@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin • Petra News</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <a class="brand" href="index.html" aria-label="Voltar para o site">
+        <img src="assets/logo.png" alt="Petra News" class="brand__logo" />
+      </a>
+
+      <nav class="nav" aria-label="Navegação">
+        <a href="index.html" class="nav__link">Ver site</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="admin">
+    <div class="container">
+      <div class="admin__top">
+        <h1>Administração</h1>
+        <p class="muted">Adicione, edite e remova notícias sem mexer no código.</p>
+      </div>
+
+      <section class="admin-card" id="loginCard">
+        <h2>Entrar</h2>
+        <p class="muted">Digite a senha para acessar o painel.</p>
+        <div class="admin-login">
+          <input id="adminPassword" type="password" placeholder="Senha" />
+          <button class="btn btn--primary" id="loginBtn">Entrar</button>
+        </div>
+        <p class="form__hint" id="loginHint" role="status"></p>
+        <p class="muted" style="margin-top:10px;font-size:.9rem">
+          Senha padrão: <strong>petra123</strong> (você pode trocar no <code>admin.js</code>)
+        </p>
+      </section>
+
+      <section class="admin-grid" id="panel" hidden>
+        <div class="admin-card admin-list">
+          <div class="admin-list__top">
+            <h2>Notícias</h2>
+            <button class="btn btn--primary" id="newBtn">+ Nova</button>
+          </div>
+          <input id="listSearch" type="search" placeholder="Buscar notícia..." />
+          <div id="newsList" class="news-list" aria-live="polite"></div>
+
+          <div class="admin-actions">
+            <button class="btn btn--ghost" id="resetBtn">Restaurar padrão</button>
+            <button class="btn btn--ghost" id="exportBtn">Exportar JSON</button>
+            <label class="btn btn--ghost" for="importFile" style="cursor:pointer">Importar JSON</label>
+            <input id="importFile" type="file" accept="application/json" hidden />
+          </div>
+          <p class="muted" style="font-size:.9rem;margin-top:10px">
+            *Exportar/Importar ajuda a transferir as notícias para outro computador.
+          </p>
+        </div>
+
+        <div class="admin-card admin-editor">
+          <h2 id="editorTitle">Editar notícia</h2>
+
+          <form id="newsForm" class="form">
+            <div class="form__row">
+              <div class="field">
+                <label for="category">Categoria</label>
+                <select id="category" required>
+                  <option value="Futebol">Futebol</option>
+                  <option value="Vôlei">Vôlei</option>
+                  <option value="Novela">Novela</option>
+                  <option value="Música">Música</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="date">Data</label>
+                <input id="date" type="date" required />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="title">Título</label>
+              <input id="title" required placeholder="Título da notícia" />
+            </div>
+
+            <div class="field">
+              <label for="excerpt">Descrição breve</label>
+              <textarea id="excerpt" rows="3" required placeholder="Resumo curto da notícia..."></textarea>
+            </div>
+
+            <div class="field">
+              <label for="content">Notícia completa</label>
+              <textarea id="content" rows="7" required placeholder="Texto completo..."></textarea>
+            </div>
+
+            <div class="form__row">
+              <div class="field">
+                <label for="image">Imagem (URL ou caminho)</label>
+                <input id="image" placeholder="Ex: assets/thumb-futebol.svg ou https://..." />
+              </div>
+              <div class="field">
+                <label for="source">Fonte</label>
+                <input id="source" placeholder="Ex: Globo Esporte, Gshow, etc." />
+              </div>
+            </div>
+
+            <div class="field field--check">
+              <label class="check">
+                <input id="featured" type="checkbox" />
+                <span>Destaque</span>
+              </label>
+            </div>
+
+            <div class="editor-buttons">
+              <button class="btn btn--primary" type="submit">Salvar</button>
+              <button class="btn btn--ghost" type="button" id="deleteBtn">Excluir</button>
+            </div>
+
+            <p class="form__hint" id="saveHint" role="status" aria-live="polite"></p>
+          </form>
+
+          <div class="preview">
+            <h3>Pré-visualização</h3>
+            <div class="card preview-card" id="previewCard"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="admin.js"></script>
+</body>
+</html>

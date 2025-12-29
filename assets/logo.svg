@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="36" viewBox="0 0 160 36">
+  <rect x="0" y="0" width="160" height="36" rx="10" fill="#0b0d0f"/>
+  <circle cx="18" cy="18" r="10" fill="#b9ff00"/>
+  <path d="M18 9c4.8 0 8.7 3.9 8.7 8.7S22.8 26.4 18 26.4 9.3 22.5 9.3 17.7 13.2 9 18 9z" fill="#0b0d0f" opacity="0.35"/>
+  <text x="36" y="23" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="18" fill="#ffffff">Petra</text>
+  <text x="92" y="23" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="18" fill="#b9ff00">News</text>
+</svg>
